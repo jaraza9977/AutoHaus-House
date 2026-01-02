@@ -59,7 +59,7 @@ function UserNav() {
 
   const handleSignOut = async () => {
     await auth.signOut();
-    router.push('/');
+    router.push('/login');
   };
 
   if (isUserLoading) {
