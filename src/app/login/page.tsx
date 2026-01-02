@@ -107,14 +107,14 @@ export default function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-secondary flex items-center justify-center p-4 sm:p-6 lg:p-8">
       <motion.div 
-        className="container max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
+        className="container max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-32 items-center"
         initial="hidden"
         animate="visible"
         variants={containerVariants}
       >
         <motion.div className="text-center lg:text-left" variants={itemVariants}>
            <motion.h1
-            className="font-headline text-6xl sm:text-7xl lg:text-8xl font-bold text-primary"
+            className="font-headline text-5xl sm:text-6xl lg:text-7xl font-bold text-primary"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
@@ -122,7 +122,7 @@ export default function LoginPage() {
             ALVI store
           </motion.h1>
           <motion.p 
-            className="mt-4 text-xl sm:text-2xl text-foreground/80"
+            className="mt-4 text-lg sm:text-xl text-foreground/80 max-w-md mx-auto lg:mx-0"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
@@ -132,10 +132,10 @@ export default function LoginPage() {
         </motion.div>
         
         <motion.div variants={itemVariants}>
-          <Card className="w-full max-w-md mx-auto shadow-2xl">
-            <CardHeader className="text-center">
-              <CardTitle className="text-3xl font-bold font-headline">Log In</CardTitle>
-              <CardDescription className="text-balance text-muted-foreground">
+          <Card className="w-full max-w-md mx-auto shadow-xl">
+            <CardHeader>
+              <CardTitle className="text-2xl font-bold font-headline">Log In</CardTitle>
+              <CardDescription>
                 Enter your credentials to access your account
               </CardDescription>
             </CardHeader>
@@ -175,15 +175,17 @@ export default function LoginPage() {
                 </form>
               </Form>
             </CardContent>
-            <CardFooter className="flex flex-col gap-4 !pt-4">
-              <div className="relative w-full">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t" />
+            <CardFooter className="flex flex-col gap-4">
+                <div className="relative w-full">
+                    <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-card px-2 text-muted-foreground">
+                        Or
+                    </span>
+                    </div>
                 </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-background px-2 text-muted-foreground">Or</span>
-                </div>
-              </div>
               <p className="text-center text-sm text-muted-foreground">
                 Don&apos;t have an account?{' '}
                 <Link href="/signup" className="underline text-primary hover:text-accent font-medium">
