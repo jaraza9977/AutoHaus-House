@@ -192,11 +192,9 @@ export default function LoginPage() {
                   Sign up
                 </Link>
               </p>
-              <Button asChild variant="link" className="text-accent">
-                <Link href="/admin">
-                  Admin Login
-                </Link>
-              </Button>
+              <p className="text-center text-sm text-muted-foreground">
+                Admin? Log in above.
+              </p>
             </CardFooter>
           </Card>
         </motion.div>
