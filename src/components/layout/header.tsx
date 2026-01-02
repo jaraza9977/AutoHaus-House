@@ -1,8 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { Menu, ShoppingCart, User, LogOut, Shield } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useUser, useAuth, useFirestore } from "@/firebase";
@@ -36,6 +38,7 @@ function UserNav() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const firestore = useFirestore();
+  const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -56,6 +59,7 @@ function UserNav() {
 
   const handleSignOut = async () => {
     await auth.signOut();
+    router.push('/');
   };
 
   if (isUserLoading) {
