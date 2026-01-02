@@ -83,7 +83,7 @@ export function HeroSection() {
               Shop Furniture <ArrowRight className="ml-2" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg py-7 px-8 transform transition-transform hover:scale-105 focus-visible:ring-white">
+          <Button asChild size="lg" variant="secondary" className="text-lg py-7 px-8 transform transition-transform hover:scale-105">
             <Link href="/cars">
               Explore Cars <ArrowRight className="ml-2" />
             </Link>
