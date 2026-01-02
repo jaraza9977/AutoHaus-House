@@ -113,26 +113,22 @@ export default function LoginPage() {
         variants={containerVariants}
       >
         <motion.div className="hidden lg:block text-center lg:text-left" variants={itemVariants}>
-          <div className="flex items-center justify-center lg:justify-start gap-4 mb-4">
-             <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-12 w-12 text-primary"
-            >
-                <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                <path d="M2 17l10 5 10-5" />
-                <path d="M2 12l10 5 10-5" />
-            </svg>
-            <h1 className="font-headline text-5xl font-bold text-primary">AutoHaus & Home</h1>
-          </div>
-          <p className="mt-4 text-2xl text-foreground/80">
-            Log in to access your curated collection of premium cars and bespoke furniture.
-          </p>
+           <motion.h1
+            className="font-headline text-8xl font-bold text-primary"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+          >
+            ALVI store
+          </motion.h1>
+          <motion.p 
+            className="mt-4 text-2xl text-foreground/80"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
+          >
+            Welcome back. Log in to access your world of curated style.
+          </motion.p>
         </motion.div>
         
         <motion.div variants={itemVariants}>

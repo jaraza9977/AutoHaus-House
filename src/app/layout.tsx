@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
-  title: "AutoHaus & Home",
+  title: "ALVI store",
   description: "Premium furniture and cars, curated for you.",
 };
 
