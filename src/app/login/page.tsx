@@ -107,14 +107,14 @@ export default function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-secondary flex items-center justify-center p-4 sm:p-6 lg:p-8">
       <motion.div 
-        className="container max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center"
+        className="container max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
         initial="hidden"
         animate="visible"
         variants={containerVariants}
       >
-        <motion.div className="hidden lg:block text-center lg:text-left" variants={itemVariants}>
+        <motion.div className="text-center lg:text-left" variants={itemVariants}>
            <motion.h1
-            className="font-headline text-8xl font-bold text-primary"
+            className="font-headline text-6xl sm:text-7xl lg:text-8xl font-bold text-primary"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
@@ -122,7 +122,7 @@ export default function LoginPage() {
             ALVI store
           </motion.h1>
           <motion.p 
-            className="mt-4 text-2xl text-foreground/80"
+            className="mt-4 text-xl sm:text-2xl text-foreground/80"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}

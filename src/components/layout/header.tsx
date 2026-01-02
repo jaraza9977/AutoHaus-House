@@ -26,7 +26,7 @@ const navLinks = [
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2">
+    <Link href="/" className="flex items-center gap-2 text-primary hover:text-accent transition-colors">
       <span className="font-headline text-lg font-bold">ALVI store</span>
     </Link>
   );
