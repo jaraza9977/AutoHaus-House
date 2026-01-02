@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,46 +18,50 @@ export function FilterSidebar({ filters, priceMax = 5000 }: FilterSidebarProps) 
     const [priceRange, setPriceRange] = useState([0, priceMax]);
 
     return (
-        <Card className="sticky top-24">
-            <CardHeader>
-                <CardTitle className="font-headline">Filters</CardTitle>
+        <Card className="sticky top-24 border-0 shadow-lg bg-card/50">
+            <CardHeader className="border-b">
+                <CardTitle className="font-headline text-xl">Filters</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-0">
                 <Accordion type="multiple" defaultValue={[...Object.keys(filters), 'price']} className="w-full">
                     {Object.entries(filters).map(([title, options]) => (
-                        <AccordionItem value={title} key={title}>
-                            <AccordionTrigger className="font-semibold">{title}</AccordionTrigger>
+                        <AccordionItem value={title} key={title} className="px-6">
+                            <AccordionTrigger className="py-4 font-semibold text-base hover:no-underline">{title}</AccordionTrigger>
                             <AccordionContent>
-                                <div className="space-y-3">
+                                <div className="space-y-4">
                                     {options.map(option => (
-                                        <div key={option} className="flex items-center space-x-2">
-                                            <Checkbox id={`${title}-${option}`} />
-                                            <Label htmlFor={`${title}-${option}`} className="font-normal cursor-pointer">{option}</Label>
+                                        <div key={option} className="flex items-center space-x-3">
+                                            <Checkbox id={`${title}-${option}`} className="h-5 w-5 rounded-[4px]" />
+                                            <Label htmlFor={`${title}-${option}`} className="font-normal text-sm cursor-pointer hover:text-primary transition-colors">
+                                                {option}
+                                            </Label>
                                         </div>
                                     ))}
                                 </div>
                             </AccordionContent>
                         </AccordionItem>
                     ))}
-                    <AccordionItem value="price">
-                        <AccordionTrigger className="font-semibold">Price Range</AccordionTrigger>
+                    <AccordionItem value="price" className="px-6">
+                        <AccordionTrigger className="py-4 font-semibold text-base hover:no-underline">Price Range</AccordionTrigger>
                         <AccordionContent>
                             <div className="space-y-4 pt-2">
+                                 <div className="flex justify-between text-sm">
+                                    <span className="font-medium text-primary">${priceRange[0].toLocaleString()}</span>
+                                    <span className="font-medium text-primary">${priceRange[1].toLocaleString()}</span>
+                                </div>
                                 <Slider
                                     max={priceMax}
-                                    step={priceMax / 200}
+                                    step={priceMax > 10000 ? 500 : 50}
                                     value={priceRange}
                                     onValueChange={(value) => setPriceRange(value as [number, number])}
                                 />
-                                <div className="flex justify-between text-sm text-muted-foreground">
-                                    <span>${priceRange[0].toLocaleString()}</span>
-                                    <span>${priceRange[1].toLocaleString()}</span>
-                                </div>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
-                <Button className="w-full mt-6 bg-accent hover:bg-accent/90">Apply Filters</Button>
+                <div className="p-6 border-t mt-4">
+                    <Button className="w-full bg-accent hover:bg-accent/90" size="lg">Apply Filters</Button>
+                </div>
             </CardContent>
         </Card>
     );
