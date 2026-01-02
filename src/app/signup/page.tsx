@@ -97,6 +97,7 @@ export default function SignupPage() {
         firstName: values.firstName,
         lastName: values.lastName,
         registrationDate: new Date().toISOString(),
+        role: 'customer', // Set default role
       };
       setDocumentNonBlocking(userDocRef, userData, { merge: true });
 

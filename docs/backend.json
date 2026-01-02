@@ -27,6 +27,11 @@
           "type": "string",
           "description": "Date and time the user registered.",
           "format": "date-time"
+        },
+        "role": {
+            "type": "string",
+            "description": "The user's role, e.g., 'customer' or 'admin'.",
+            "enum": ["customer", "admin"]
         }
       },
       "required": [
@@ -36,6 +41,37 @@
         "lastName",
         "registrationDate"
       ]
+    },
+    "Car": {
+        "title": "Car",
+        "type": "object",
+        "description": "Represents a car listing.",
+        "properties": {
+            "name": { "type": "string" },
+            "brand": { "type": "string" },
+            "model": { "type": "string" },
+            "year": { "type": "number" },
+            "price": { "type": "number" },
+            "condition": { "type": "string", "enum": ["New", "Used"] },
+            "imageId": { "type": "string" },
+            "description": { "type": "string" }
+        },
+        "required": ["name", "brand", "model", "year", "price", "condition", "imageId", "description"]
+    },
+    "Furniture": {
+        "title": "Furniture",
+        "type": "object",
+        "description": "Represents a furniture listing.",
+        "properties": {
+            "name": { "type": "string" },
+            "price": { "type": "number" },
+            "category": { "type": "string" },
+            "material": { "type": "string" },
+            "color": { "type": "string" },
+            "imageId": { "type": "string" },
+            "description": { "type": "string" }
+        },
+        "required": ["name", "price", "category", "material", "color", "imageId", "description"]
     }
   },
   "auth": {
@@ -60,6 +96,20 @@
               "description": "The unique identifier of the user."
             }
           ]
+        }
+      },
+      {
+        "path": "/cars/{carId}",
+        "definition": {
+          "schema": { "$ref": "#/backend/entities/Car" },
+          "description": "Stores car listings."
+        }
+      },
+      {
+        "path": "/furniture/{furnitureId}",
+        "definition": {
+          "schema": { "$ref": "#/backend/entities/Furniture" },
+          "description": "Stores furniture listings."
         }
       }
     ],

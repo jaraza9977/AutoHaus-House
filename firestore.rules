@@ -1,30 +1,29 @@
 /**
  * This ruleset enforces a strict user-ownership model for the AutoHaus & Home platform.
- * The core philosophy is that each user has complete and exclusive control over their own data.
+ * It also includes rules for an admin role that can manage product catalogs.
  *
  * Core Philosophy:
  * - A user can only read, write, and delete their own data.
+ * - An admin user has full read/write access to product collections (cars, furniture).
  * - Cross-user data access is strictly forbidden.
  * - Listing all users on the platform is disallowed to protect user privacy.
  *
  * Data Structure:
  * - All user data is stored under the /users/{userId} path. The document ID {userId} must
  *   always match the UID of the authenticated user.
+ * - Product data is in top-level collections like /cars and /furniture.
  *
  * Key Security Decisions:
- * - Path-Based Ownership: Authorization is determined by matching the {userId} in the
- *   document path with the request.auth.uid. This is simple, fast, and secure.
- * - No Global Roles: There are no admin or special roles; all users have the same
- *   permissions over their own data.
- * - Self-Creation: A user is explicitly granted permission to create their own user
- *   profile document upon signup, which is essential for account creation flows.
+ * - Path-Based Ownership: Authorization for user data is determined by matching the {userId} in the
+ *   document path with the request.auth.uid.
+ * - Role-Based Access Control (RBAC): Admin access is controlled by checking a 'role' field
+ *   in the user's own profile document (`/users/{request.auth.uid}`).
+ * - Self-Creation: A user can create their own user profile document upon signup.
  *
  * Denormalization for Authorization:
- * - This design uses the document path itself as the primary authorization mechanism,
- *   avoiding the need for slow and costly `get()` calls to other documents.
- * - To ensure data integrity, the user document must contain an `id` field that mirrors
- *   the {userId} in its path. This link is validated on creation and enforced as
-*    immutable on updates.
+ * - This design uses `get()` calls in the product rules to check the requesting user's role.
+ *   This is a standard and secure pattern for RBAC in Firestore. The user's role is stored
+ *   in their own document, creating a single source of truth for their permissions.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -54,41 +53,81 @@ service cloud.firestore {
     function isExistingOwner(userId) {
       return isOwner(userId) && resource != null;
     }
+    
+    /**
+     * Checks if the requesting user has the 'admin' role.
+     * It does this by looking up the user's profile document.
+     */
+    function isAdmin() {
+        return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
 
     /**
      * Validates that a user is creating their own user profile document.
      * Enforces that the internal 'id' field of the document matches the document's path ID.
      * This establishes an immutable link between the document and its owner.
+     * Sets a default role of 'customer' for new users.
      */
     function isCreatingSelf(userId) {
-      return isOwner(userId) && request.resource.data.id == userId;
+      let isOwner = isOwner(userId);
+      let hasMatchingId = request.resource.data.id == userId;
+      let hasDefaultRole = request.resource.data.role == 'customer';
+      // The 'role' field can only be set to 'customer' upon self-creation.
+      // An admin must set the role to 'admin' in a separate operation.
+      return isOwner && hasMatchingId && (
+        !('role' in request.resource.data) || hasDefaultRole
+      );
     }
 
     /**
      * Validates that a user is updating their own user profile document.
-     * Enforces the immutability of the internal 'id' field, preventing ownership transfer.
+     * Enforces the immutability of the internal 'id' and 'role' fields, preventing ownership transfer
+     * and self-promotion to admin.
      */
     function isUpdatingSelf() {
       // The internal 'id' field cannot be changed after creation.
-      return request.resource.data.id == resource.data.id;
+      let isIdImmutable = request.resource.data.id == resource.data.id;
+      // A user cannot change their own role.
+      let isRoleImmutable = request.resource.data.role == resource.data.role;
+      return isIdImmutable && isRoleImmutable;
     }
 
 
     /**
      * @description Secures a user's profile document, granting full access only to the owner.
+     * Admins can update a user's role, but cannot read or delete their profile.
      * @path /users/{userId}
-     * @allow A signed-in user (auth.uid: 'user123') can (get) their own profile at `/users/user123`.
-     * @allow A new user (auth.uid: 'user456') can (create) their own profile at `/users/user456`, provided the document data includes `{"id": "user456"}`.
-     * @deny User 'user123' is denied any access to another user's profile at `/users/userABC`.
-     * @deny An anonymous user cannot access any user profile.
-     * @principle Restricts access to a user's own data tree and validates relational integrity.
      */
     match /users/{userId} {
       allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
+      allow list: if false; // Disallow listing users for privacy.
       allow create: if isCreatingSelf(userId);
-      allow update: if isExistingOwner(userId) && isUpdatingSelf();
+      // An owner can update their own profile (with restrictions).
+      // An admin can update another user's document, but ONLY to change the role.
+      allow update: if (isExistingOwner(userId) && isUpdatingSelf()) ||
+                       (isAdmin() && request.resource.data.keys().hasOnly(['role']));
       allow delete: if isExistingOwner(userId);
+    }
+    
+    /**
+     * @description Secures the cars collection.
+     * Allows public read access but restricts writes to admin users.
+     * @path /cars/{carId}
+     */
+    match /cars/{carId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Secures the furniture collection.
+     * Allows public read access but restricts writes to admin users.
+     * @path /furniture/{furnitureId}
+     */
+    match /furniture/{furnitureId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
     }
   }
 }
