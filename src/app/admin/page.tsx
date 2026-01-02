@@ -17,18 +17,15 @@ export default function AdminPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Wait until the user loading state is resolved.
     if (isUserLoading) {
       return;
     }
 
-    // If there's no user, redirect to login immediately.
     if (!user) {
       router.push('/login');
       return;
     }
 
-    // If there is a user, check their role.
     const checkAdminStatus = async () => {
       const userDocRef = doc(firestore, 'users', user.uid);
       try {
@@ -36,12 +33,11 @@ export default function AdminPage() {
         if (userDoc.exists() && userDoc.data().role === 'admin') {
           setIsAdmin(true);
         } else {
-          // If the user is not an admin, redirect them to the homepage.
           router.push('/');
         }
       } catch (error) {
         console.error("Error checking admin status:", error);
-        router.push('/'); // Redirect on error as a fallback
+        router.push('/');
       } finally {
         setIsLoading(false);
       }
@@ -49,8 +45,7 @@ export default function AdminPage() {
 
     checkAdminStatus();
   }, [user, isUserLoading, firestore, router]);
-  
-  // Show a loading spinner while we verify the user's role.
+
   if (isLoading || isUserLoading) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-secondary">
@@ -58,13 +53,11 @@ export default function AdminPage() {
       </div>
     );
   }
-  
-  // If the user is an admin, show the dashboard.
+
   if (isAdmin) {
     return <AdminDashboard />;
   }
-
-  // If the user is not an admin, show an access denied message before redirecting.
+  
   return (
      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-secondary p-4">
       <Card className="w-full max-w-md text-center">
