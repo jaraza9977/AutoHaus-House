@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user account for the AutoHaus & Home platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "User's last name."
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "Date and time the user registered.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "registrationDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "user",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Uses path-based ownership: only the user with the matching userId can access their profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure prioritizes simplicity and security following the design principles. The core entity is `User`. Given the application's focus on e-commerce (furniture and cars), no complex collaborative data structures are required at this time. The structure leverages path-based ownership for user data.\n\n**Authorization Independence:** This design avoids `get()` calls in security rules. Since no cross-collection authorization is specified in the request, there's no need to denormalize authorization context.\n\n**Structural Segregation:**  All documents within each collection share the same security posture. User data is stored in a private collection (`/users/{userId}`), ensuring that only the user has access.\n\n**Access Modeling:** Path-based ownership (`/users/{userId}`) ensures that each user can only access their own data. Since there is no data associated with the users, the path will only be used for authentication purposes.\n\n**QAPs (Rules are not Filters):** List operations are inherently secure due to the path-based ownership model. A user can only list documents within their own `users/{userId}` path.\n"
+  }
+}

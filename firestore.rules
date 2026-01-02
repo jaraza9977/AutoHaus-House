@@ -1,0 +1,94 @@
+/**
+ * This ruleset enforces a strict user-ownership model for the AutoHaus & Home platform.
+ * The core philosophy is that each user has complete and exclusive control over their own data.
+ *
+ * Core Philosophy:
+ * - A user can only read, write, and delete their own data.
+ * - Cross-user data access is strictly forbidden.
+ * - Listing all users on the platform is disallowed to protect user privacy.
+ *
+ * Data Structure:
+ * - All user data is stored under the /users/{userId} path. The document ID {userId} must
+ *   always match the UID of the authenticated user.
+ *
+ * Key Security Decisions:
+ * - Path-Based Ownership: Authorization is determined by matching the {userId} in the
+ *   document path with the request.auth.uid. This is simple, fast, and secure.
+ * - No Global Roles: There are no admin or special roles; all users have the same
+ *   permissions over their own data.
+ * - Self-Creation: A user is explicitly granted permission to create their own user
+ *   profile document upon signup, which is essential for account creation flows.
+ *
+ * Denormalization for Authorization:
+ * - This design uses the document path itself as the primary authorization mechanism,
+ *   avoiding the need for slow and costly `get()` calls to other documents.
+ * - To ensure data integrity, the user document must contain an `id` field that mirrors
+ *   the {userId} in its path. This link is validated on creation and enforced as
+*    immutable on updates.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for concise and readable rules.
+
+    /**
+     * Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently authenticated user's UID matches the provided userId.
+     * This is the primary function for enforcing document ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing document. Used for safe updates and deletes.
+     * Prevents operations on documents that do not exist.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * Validates that a user is creating their own user profile document.
+     * Enforces that the internal 'id' field of the document matches the document's path ID.
+     * This establishes an immutable link between the document and its owner.
+     */
+    function isCreatingSelf(userId) {
+      return isOwner(userId) && request.resource.data.id == userId;
+    }
+
+    /**
+     * Validates that a user is updating their own user profile document.
+     * Enforces the immutability of the internal 'id' field, preventing ownership transfer.
+     */
+    function isUpdatingSelf() {
+      // The internal 'id' field cannot be changed after creation.
+      return request.resource.data.id == resource.data.id;
+    }
+
+
+    /**
+     * @description Secures a user's profile document, granting full access only to the owner.
+     * @path /users/{userId}
+     * @allow A signed-in user (auth.uid: 'user123') can (get) their own profile at `/users/user123`.
+     * @allow A new user (auth.uid: 'user456') can (create) their own profile at `/users/user456`, provided the document data includes `{"id": "user456"}`.
+     * @deny User 'user123' is denied any access to another user's profile at `/users/userABC`.
+     * @deny An anonymous user cannot access any user profile.
+     * @principle Restricts access to a user's own data tree and validates relational integrity.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isCreatingSelf(userId);
+      allow update: if isExistingOwner(userId) && isUpdatingSelf();
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}
