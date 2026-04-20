@@ -3,121 +3,121 @@
     {
       "id": "hero-furniture",
       "description": "Modern living room with a sleek sofa",
-      "imageUrl": "https://images.unsplash.com/photo-1759722665935-0967b4e0da93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2Rlcm4lMjBzb2ZhfGVufDB8fHx8MTc2NzI5MzAxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/hero-furn/1080/720",
       "imageHint": "modern sofa"
     },
     {
       "id": "hero-car",
       "description": "Luxury sports car on a winding road",
-      "imageUrl": "https://images.unsplash.com/photo-1562911791-c7a97b729ec5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzcG9ydHMlMjBjYXJ8ZW58MHx8fHwxNzY3MzYxMTYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/hero-car/1080/720",
       "imageHint": "sports car"
     },
     {
       "id": "f1-main",
       "description": "Nordic Comfort Sofa",
-      "imageUrl": "https://images.unsplash.com/photo-1615049758015-25ce6b4e1562?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmV5JTIwc29mYXxlbnwwfHx8fDE3NjcyNjI1NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/sofa1/1080/800",
       "imageHint": "grey sofa"
     },
     {
       "id": "f1-g1",
       "description": "Nordic Comfort Sofa front view",
-      "imageUrl": "https://images.unsplash.com/photo-1766030734551-c94ef1f1c093?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzb2ZhJTIwZnJvbnR8ZW58MHx8fHwxNzY3MzgxMjc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/sofa1-g1/1080/800",
       "imageHint": "sofa front"
     },
     {
       "id": "f1-g2",
       "description": "Nordic Comfort Sofa side view",
-      "imageUrl": "https://images.unsplash.com/photo-1637822687329-2e4f2b7922f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2ZhJTIwc2lkZXxlbnwwfHx8fDE3NjczODEyNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/sofa1-g2/1080/800",
       "imageHint": "sofa side"
     },
     {
       "id": "f1-g3",
       "description": "Nordic Comfort Sofa fabric detail",
-      "imageUrl": "https://images.unsplash.com/photo-1699901524684-155a34e65dfa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2ZhJTIwZGV0YWlsfGVufDB8fHx8MTc2NzM4MTI3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/sofa1-g3/1080/800",
       "imageHint": "sofa detail"
     },
     {
       "id": "f2-main",
       "description": "Minimalist Oak Table",
-      "imageUrl": "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvYWslMjBkaW5pbmclMjB0YWJsZXxlbnwwfHx8fDE3NzAyMjA5MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "oak dining table"
+      "imageUrl": "https://picsum.photos/seed/oaktable99/1080/800",
+      "imageHint": "oak table"
     },
     {
       "id": "f3-main",
       "description": "Velvet Accent Chair",
-      "imageUrl": "https://images.unsplash.com/photo-1717435234552-78ece1f8722a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxibHVlJTIwY2hhaXJ8ZW58MHx8fHwxNzY3MzgxMjc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/chair1/1080/800",
       "imageHint": "blue chair"
     },
     {
       "id": "c1-main",
       "description": "Aura Electric Sedan",
-      "imageUrl": "https://images.unsplash.com/photo-1764307372847-0ec0b637bbd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbGVjdHJpYyUyMHNlZGFufGVufDB8fHx8MTc2NzM4MTI3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/car1/1080/800",
       "imageHint": "electric sedan"
     },
     {
       "id": "c1-g1",
       "description": "Aura Electric Sedan exterior",
-      "imageUrl": "https://images.unsplash.com/photo-1766801075449-e23b25ac36df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXIlMjBleHRlcmlvcnxlbnwwfHx8fDE3NjczODEyNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/car1-g1/1080/800",
       "imageHint": "car exterior"
     },
     {
       "id": "c1-g2",
       "description": "Aura Electric Sedan interior",
-      "imageUrl": "https://images.unsplash.com/photo-1549064233-945d7063292f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjBpbnRlcmlvcnxlbnwwfHx8fDE3NjczNzE4NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/car1-g2/1080/800",
       "imageHint": "car interior"
     },
     {
       "id": "c1-g3",
       "description": "Aura Electric Sedan dashboard",
-      "imageUrl": "https://images.unsplash.com/photo-1611760357505-922600d8ffa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXIlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY3MzczMjI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/car1-g3/1080/800",
       "imageHint": "car dashboard"
     },
     {
       "id": "c2-main",
       "description": "Nomad SUV",
-      "imageUrl": "https://images.unsplash.com/photo-1760486569714-1eef90e634f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9kZXJuJTIwc3V2fGVufDB8fHx8MTc2NzM4MTI3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/car2/1080/800",
       "imageHint": "modern suv"
     },
     {
       "id": "c3-main",
       "description": "Retro Rider classic car",
-      "imageUrl": "https://images.unsplash.com/photo-1534093607318-f025413f49cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbGFzc2ljJTIwY2FyfGVufDB8fHx8MTc2NzMyNTU5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/car3/1080/800",
       "imageHint": "classic car"
     },
     {
       "id": "cat-living",
       "description": "Cozy living room setup",
-      "imageUrl": "https://images.unsplash.com/photo-1675802956185-7fcf25c55459?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3p5JTIwbGl2aW5ncm9vbXxlbnwwfHx8fDE3NjczODEyNzd8MA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/catliving/1080/800",
       "imageHint": "cozy livingroom"
     },
     {
       "id": "cat-ev",
       "description": "Electric car charging",
-      "imageUrl": "https://images.unsplash.com/photo-1593941707874-ef25b8b4a92b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbGVjdHJpYyUyMGNhcnxlbnwwfHx8fDE3NjczMDA4NDR8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/catev/1080/800",
       "imageHint": "electric car"
     },
     {
       "id": "cat-dining",
       "description": "Modern dining set",
-      "imageUrl": "https://images.unsplash.com/photo-1639405091806-01e8ab3cd13a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBkaW5pbmd8ZW58MHx8fHwxNzY3MzgxMjc4fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/catdining/1080/800",
       "imageHint": "modern dining"
     },
     {
       "id": "cat-classic",
       "description": "Vintage automobile",
-      "imageUrl": "https://images.unsplash.com/photo-1587750113469-d2ba02441e8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx2aW50YWdlJTIwY2FyfGVufDB8fHx8MTc2NzI4MTEyMnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/catclassic/1080/800",
       "imageHint": "vintage car"
     },
     {
       "id": "avatar1",
       "description": "Avatar of Sarah L.",
-      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NzMzOTY4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/avatar1/200/200",
       "imageHint": "woman portrait"
     },
     {
       "id": "avatar2",
       "description": "Avatar of Mike R.",
-      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjczMzMwMDl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/avatar2/200/200",
       "imageHint": "man portrait"
     }
   ]
