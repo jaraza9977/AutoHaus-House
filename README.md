@@ -82,13 +82,4 @@ Changes are reflected instantly during development.
 
 ## 🤝 Contributing
 
-Contributions are welcome. Feel free to fork the repository and submit a pull request.
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-If you want, I can tailor it further (e.g., add deployment section, Vercel/AWS, API integration, or make it match your exact project features).
-
+Contributions are welcome. Feel free to fork the repository and submit a pull request...
