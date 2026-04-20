@@ -25,7 +25,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { addDocumentNonBlocking, useFirestore } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { collection, doc, updateDoc } from 'firebase/firestore';
+import type { Car, Furniture } from '@/lib/types';
+import { useEffect } from 'react';
 
 export enum ProductType {
     Car = 'car',
@@ -67,9 +69,11 @@ type FormValues = z.infer<typeof formSchema>;
 
 interface AddProductFormProps {
   productType: ProductType;
+  editProduct?: (Car | Furniture) & { id: string } | null;
+  onSuccess?: () => void;
 }
 
-export function AddProductForm({ productType }: AddProductFormProps) {
+export function AddProductForm({ productType, editProduct, onSuccess }: AddProductFormProps) {
   const { toast } = useToast();
   const firestore = useFirestore();
 
@@ -109,31 +113,74 @@ export function AddProductForm({ productType }: AddProductFormProps) {
     name: 'specs',
   });
 
+  // Populate form when editing
+  useEffect(() => {
+    if (editProduct) {
+      const formData: any = {
+        name: editProduct.name,
+        price: editProduct.price,
+        imageId: editProduct.imageId,
+        description: editProduct.description,
+        specs: editProduct.specs && editProduct.specs.length > 0 ? editProduct.specs : [{ name: '', value: '' }],
+      };
+
+      if (productType === ProductType.Car && 'brand' in editProduct) {
+        formData.brand = editProduct.brand;
+        formData.model = editProduct.model;
+        formData.year = editProduct.year;
+        formData.condition = editProduct.condition;
+      } else if (productType === ProductType.Furniture && 'category' in editProduct) {
+        formData.category = editProduct.category;
+        formData.material = editProduct.material;
+        formData.color = editProduct.color;
+      }
+
+      form.reset(formData);
+    }
+  }, [editProduct, productType, form]);
+
   async function onSubmit(values: any) {
     const collectionName = productType === ProductType.Car ? 'cars' : 'furniture';
     try {
         const docData = { ...values };
         // galleryIds is not in the form, but your data structure has it.
-        docData.galleryIds = []; 
+        if (!editProduct) {
+          docData.galleryIds = [];
+        }
         delete docData.productType;
 
-        const collectionRef = collection(firestore, collectionName);
-        await addDocumentNonBlocking(collectionRef, docData);
-
-        toast({
+        if (editProduct) {
+          // Update existing product
+          const docRef = doc(firestore, collectionName, editProduct.id);
+          await updateDoc(docRef, docData);
+          toast({
+            title: 'Product Updated!',
+            description: `${values.name} has been updated successfully.`,
+          });
+        } else {
+          // Add new product
+          const collectionRef = collection(firestore, collectionName);
+          await addDocumentNonBlocking(collectionRef, docData);
+          toast({
             title: 'Product Added!',
             description: `${values.name} has been added to the catalog.`,
-        });
+          });
+        }
+
         form.reset();
         // Reset specs to have one empty field
         remove();
         append({ name: '', value: '' });
+        
+        if (onSuccess) {
+          onSuccess();
+        }
 
     } catch (error: any) {
         toast({
             variant: 'destructive',
             title: 'Error',
-            description: `Failed to add product: ${error.message}`,
+            description: `Failed to ${editProduct ? 'update' : 'add'} product: ${error.message}`,
         });
     }
   }
@@ -142,7 +189,7 @@ export function AddProductForm({ productType }: AddProductFormProps) {
     <Card>
       <CardHeader>
         <CardTitle className="font-headline text-2xl">
-          Add a New {productType === ProductType.Car ? 'Car' : 'Furniture Item'}
+          {editProduct ? 'Edit' : 'Add a New'} {productType === ProductType.Car ? 'Car' : 'Furniture Item'}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -368,7 +415,7 @@ export function AddProductForm({ productType }: AddProductFormProps) {
 
             <Button type="submit" disabled={form.formState.isSubmitting} className="w-full !mt-8" size="lg">
               {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Add Product
+              {editProduct ? 'Update Product' : 'Add Product'}
             </Button>
           </form>
         </Form>
