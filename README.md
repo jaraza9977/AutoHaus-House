@@ -1,7 +1,3 @@
-Here’s a cleaner, more professional version of your README that removes the “Firebase Studio starter” feel and makes it look like a proper production-ready Next.js project:
-
----
-
 # 🚀 Next.js Application
 
 A modern, production-ready web application built with **Next.js**, designed for scalability, performance, and clean architecture.
